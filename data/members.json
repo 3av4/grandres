@@ -1,56 +1,10 @@
 [
-    {
-        "name": "عبد الأول",
-        "role": "روح وقلب العظمة",
-        "image": "https://i.ibb.co/CXGTwkx/image.jpg",
-        "instagram": "https://www.instagram.com/3av4_?igsh=MXQ3czQ4M2drMW5hMQ=="
-    },
-    {
-        "name": "حسن",
-        "role": "رئيس و قائد العظمة",
-        "image": "https://i.ibb.co/0VYtcnNs/image.jpg",
-        "instagram": "https://www.instagram.com/xflay_1?igsh=MXM5NGliOHNpbXNsdQ=="
-    },
-    {
-        "name": "حمدية",
-        "role": "المعروف لا يعرف",
-        "image": "https://i.ibb.co/Y49Xdfjh/image.jpg",
-        "instagram": "https://www.instagram.com/mezaiane.esp?igsh=MWk3c3A2Z2VibXhhNg=="
-    },
-    {
-        "name": "نيرو",
-        "role": "اساس العظمة",
-        "image": "https://i.ibb.co/pvQQ1msV/image.jpg",
-        "instagram": "https://www.instagram.com/iiineiro/"
-    },
-    {
-        "name": "تونه",
-        "role": "العظمة بحد داتها",
-        "image": "https://i.ibb.co/KpF8PGvf/image.jpg",
-        "instagram": "https://www.instagram.com/vinery_14?igsh=MTFyaXU5eHdjdjFzNg=="
-    },
-    {
-        "name": "أبو جاسم",
-        "role": "مجاهد العظمة الأول",
-        "image": "https://i.ibb.co/RwQZVN2/image.jpg",
-        "instagram": "https://www.instagram.com/82bw2?igsh=ZjJvM2xwNzZjZG0y"
-    },
-    {
-        "name": "ياسين",
-        "role": "تلقاه في كل مكان في العظمة",
-        "image": "https://i.ibb.co/TBHzSjj0/image.jpg",
-        "instagram": "https://www.instagram.com/y656f?igsh=MWNkYXJ2dWo0MzM2Mw=="
-    },
-    {
-        "name": "عبد الثاني",
-        "role": "نسخة ما تتكرر من عظمة",
-        "image": "https://i.ibb.co/60fwHJ4c/image.jpg",
-        "instagram": "https://www.instagram.com/x_abdoo_19?igsh=dHNlMmt4enRmdDQ="
-    },
-     {
-        "name": "لينصو بعصة",
-        "role": "بعصة العظمة",
-        "image": "https://i.ibb.co/60fwHJ4c/image.jpg",
-        "instagram": "https://www.instagram.com/x_abdoo_19?igsh=dHNlMmt4enRmdDQ="
-    }
+ {"id":"m_abd1","name":"عبد النور","alias":"عبد الأول","age":"20","country":"الجزائر","role":"SUPER ADMIN","motto":"روح وقلب العظمة","instagram":"https://www.instagram.com/i34av_?dmpr=MW15eHJ3NWRwd2o0YQ==","image":"https://files.catbox.moe/52styp.png","frame":"neon","frameColor":"#FF0040","cardColor":"#2a0608","nameColor":"#FFD700","badges":["👑","⚡"]},
+ {"id":"m_hassan","name":"حسن","alias":"حسن","age":"17","country":"لبنان","role":"OWNER","motto":"مؤسس العظمة","instagram":"https://www.instagram.com/xflay_17sn01/","image":"https://files.catbox.moe/bgj9jy.png","frame":"gold","frameColor":"#FFD700","cardColor":"#2a1f06","nameColor":"#FFD700","badges":["❄️"]},
+ {"id":"m_abd2","name":"عبد خالق","alias":"عبد الثاني","age":"17","country":"الجزائر","role":"MEMBER","motto":"عظيم عظمة","instagram":"https://www.instagram.com/x_abdoo_19/","image":"https://files.catbox.moe/ijxm4k.png","frame":"segmented","frameColor":"#FF4500","cardColor":"#2a0f06","nameColor":"#FF4500","badges":[]},
+ {"id":"m_touna","name":"يحيى","alias":"تونة","age":"16","country":"الجزائر","role":"MEMBER","motto":"ملحد العظمة","instagram":"https://www.instagram.com/da_mn14/","image":"https://files.catbox.moe/fjcbdg.png","frame":"double","frameColor":"#00FFFF","cardColor":"#062024","nameColor":"#00FFFF","badges":[]},
+ {"id":"m_khrya","name":"ريان","alias":"خريّة (نيرو)","age":"—","country":"العراق/المغرب","role":"MEMBER","motto":"رابر عظمة","instagram":"https://www.instagram.com/oldneiro/","image":"https://files.catbox.moe/8oxi83.png","frame":"neon","frameColor":"#32CD32","cardColor":"#0a2a10","nameColor":"#32CD32","badges":[]},
+ {"id":"m_hamdi","name":"تاج دين","alias":"حمدية","age":"19","country":"الجزائر","role":"MEMBER","motto":"كذاب العظمة","instagram":"https://www.instagram.com/mezaiane.esp/","image":"https://files.catbox.moe/cle30d.png","frame":"corner","frameColor":"#8A2BE2","cardColor":"#150825","nameColor":"#8A2BE2","badges":[]},
+ {"id":"m_linso","name":"الياس","alias":"لينصو","age":"16","country":"فلسطين/الأردن","role":"MEMBER","motto":"مسلم عظمة","instagram":"https://www.instagram.com/same.linso/","image":"https://files.catbox.moe/gd8y34.png","frame":"corner","frameColor":"#1E90FF","cardColor":"#06152a","nameColor":"#1E90FF","badges":[]},
+ {"id":"m_krar","name":"كرار","alias":"خيال","age":"17","country":"العراق، مقيم في تركيا","role":"MEMBER","motto":"مؤسس البوست","instagram":"https://www.instagram.com/92lmx?evlk=MWg2aG1tcHhjcXR2aQ==","image":"https://files.catbox.moe/y1rgzo.png","frame":"neutral","frameColor":"#90b9da","cardColor":"#0a1828","nameColor":"#dcefff","badges":[]}
 ]

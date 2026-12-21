@@ -1,0 +1,11 @@
+{
+  "database": { "rules": "database.rules.json" },
+  "hosting": {
+    "public": ".",
+    "ignore": ["firebase.json", "database.rules.json", "README.md", "package.json", "package-lock.json", "node_modules/**", ".git/**", "scripts/**"],
+    "headers": [
+      { "source": "**/*.@(js|css|json|webmanifest|svg)", "headers": [{ "key": "Cache-Control", "value": "public,max-age=3600" }] },
+      { "source": "sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+    ]
+  }
+}
