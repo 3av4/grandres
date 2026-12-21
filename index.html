@@ -1,25 +1,13 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Greatness | العظمة</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/sections.css">
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-</head>
-<body>
-    <nav id="nav-placeholder"></nav>
-    <section id="home"></section>
-    <section id="members" class="section"></section>
-    <section id="memories" class="section"></section>
-    <section id="power" class="section"></section>
-    <section id="social" class="section"></section>
-    <footer id="footer-placeholder"></footer>
-
-    <script src="js/loader.js"></script>
-    <script src="js/main.js"></script>
-    <script src="js/theme.js"></script>
-</body>
-</html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#030817"><meta name="description" content="العظمة — أشخاص اختاروا أن يكونوا عظماء. The Frozen Legacy."><title>العظمة | GREATNESS — The Frozen Legacy</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><link rel="manifest" href="manifest.webmanifest"></head>
+<body><canvas id="snow" aria-hidden="true"></canvas><div class="world-glow"></div>
+<header class="topbar"><a class="wordmark" href="#home"><span class="mark">✦</span><span>العظمة <small>GREATNESS</small></span></a><nav id="nav"><a class="active" href="#home">الرئيسية</a><a href="#members">الأعضاء</a><a href="#about">عن العظمة</a><a href="#news">الأخبار</a><a href="#chat">الشات</a></nav><div class="nav-actions"><button class="lang" id="lang">EN</button><button class="icon-btn" id="menu" aria-label="القائمة">☰</button><button class="login-trigger" data-login>دخول الأعضاء <span>↗</span></button></div></header>
+<main><section class="hero" id="home"><div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="mountain mountain-back"></div><div class="mountain mountain-front"></div><div class="hero-star">✦</div><div class="horizon"></div></div><div class="hero-copy"><div class="eyebrow"><i></i> WINTER EDITION <b>—</b> 2026</div><img class="official-logo" src="https://files.catbox.moe/z1n9wy.png" alt="شعار العظمة" onerror="this.style.display='none'"><h1>العظمة<span class="chrome">.</span></h1><p class="latin">GREATNESS <span>/ THE FROZEN LEGACY</span></p><p class="tagline">أشخاص اختاروا أن يكونوا عظماء</p><p class="intro">ثمانية أسماء، عالمٌ واحد، وذاكرة لا تنتهي.</p><div class="hero-buttons"><a class="primary-btn" href="#members">اكتشف الأعضاء <span>←</span></a><a class="text-btn" href="#news">أخبار العظمة <span>↗</span></a></div></div><div class="hero-bottom"><span>01 / THE FROZEN REALM</span><span class="scroll-cue">اسحب للاستكشاف <i>↓</i></span><span>31° 14′ N — 6° 34′ E</span></div></section>
+<section class="section members-section" id="members"><div class="section-head"><div><div class="eyebrow">THE INNER CIRCLE <i></i></div><h2>THE EIGHT <span>LEGENDS</span></h2><p>ثمانية أعضاء. لكل منهم هويته ومكانته.</p></div><span class="count">01 — 08</span></div><div class="members-grid" id="members-container"></div></section>
+<section class="manifesto" id="about"><div class="manifesto-line"></div><div class="eyebrow">A LEGACY, NOT A MOMENT</div><h2>العظمة ليست لقباً.<br><span>إنها اختيار.</span></h2><p>أشخاص اختاروا أن يكونوا عظماء.</p><div class="manifesto-stamp">G<br><small>EST. TOGETHER</small></div></section>
+<section class="section news-section" id="news"><div class="section-head"><div><div class="eyebrow">TRANSMISSIONS <i></i></div><h2>آخر <span>الأخبار</span></h2><p>كل ما يستحق أن يبقى في الذاكرة.</p></div></div><div id="news-list" class="news-list"><article class="empty-news"><span class="news-icon">✧</span><div><span class="eyebrow">TRANSMISSIONS</span><h3>جارٍ تحميل الأخبار…</h3><p>تظهر الأخبار المنشورة هنا.</p></div></article></div><form id="news-form" class="news-form" hidden><label>عنوان الإعلان<input id="news-title" maxlength="120" required></label><label>التفاصيل<textarea id="news-body" maxlength="3000" rows="3" required></textarea></label><button class="primary-btn">نشر الإعلان <span>↗</span></button></form></section>
+<section class="chat-teaser" id="chat"><div class="chat-symbol">◌</div><div class="chat-copy"><div class="eyebrow">THE COMMON ROOM</div><h2>مساحة تجمعنا.</h2><p>سجّل الدخول للانضمام إلى محادثات العظمة.</p><div class="chat-status" id="chat-status">جارٍ الاتصال بالخدمات…</div></div><button class="primary-btn" data-login id="chat-login">تسجيل الدخول <span>←</span></button><div class="chat-live" id="chat-live" hidden><label class="channel-picker">القناة<select id="channel-select"><option value="general">العامة</option><option value="announcements">الإعلانات</option></select></label><div class="chat-messages" id="chat-messages" aria-live="polite"></div><form id="chat-form"><input id="chat-input" maxlength="1000" placeholder="اكتب رسالة…" autocomplete="off" required><button aria-label="إرسال الرسالة">إرسال ↗</button></form><button class="logout-btn" id="logout">تسجيل الخروج</button></div></section></main>
+<footer><a class="wordmark" href="#home"><span class="mark">✦</span><span>العظمة <small>GREATNESS</small></span></a><p>أشخاص اختاروا أن يكونوا عظماء</p><span>WINTER EDITION · THE FROZEN LEGACY</span></footer>
+<div class="modal-backdrop" id="login-modal" aria-hidden="true"><section class="login-panel" role="dialog" aria-modal="true" aria-labelledby="login-title"><button class="close-modal" aria-label="إغلاق">×</button><div class="eyebrow">THE GATE <i></i></div><img src="https://files.catbox.moe/z1n9wy.png" alt="" class="login-logo"><h2 id="login-title">مرحباً بعودتك</h2><p>ادخل إلى عالم العظمة.</p><form id="login-form"><label>اختر العضو<select id="member-select" required><option value="">اختر هويتك</option></select></label><label>كلمة المرور<input type="password" id="password" autocomplete="current-password" placeholder="••••••••" required></label><p class="form-error" id="login-error" role="alert"></p><button class="primary-btn submit-btn" type="submit">تسجيل الدخول <span>←</span></button></form><div class="guest-note">يمكنك تصفح الموقع كضيف. الدخول للأعضاء فقط.</div></section></div><div class="toast" id="toast" role="status"></div><script type="module" src="js/main.js"></script></body></html>

@@ -1,0 +1,25 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "channels": {
+      "$channel": {
+        ".validate": "$channel == 'general' || $channel == 'announcements'",
+        "messages": {
+          ".read": "auth != null && auth.token.memberId != null",
+          "$message": {
+            ".write": "auth != null && auth.token.memberId != null && (!data.exists() || data.child('senderId').val() == auth.token.memberId)",
+            ".validate": "newData.hasChildren(['senderId','text','createdAt']) && newData.child('senderId').val() == auth.token.memberId && newData.child('text').isString() && newData.child('text').val().length <= 1000 && newData.child('createdAt').isNumber()"
+          }
+        }
+      }
+    },
+    "news": {
+      ".read": true,
+      "$post": {
+        ".write": "auth != null && (auth.token.role == 'superAdmin' || auth.token.role == 'owner') && (!data.exists() || auth.token.role == 'superAdmin')",
+        ".validate": "newData.hasChildren(['title','body','authorId','publishedAt']) && newData.child('title').isString() && newData.child('title').val().length <= 120 && newData.child('body').isString() && newData.child('body').val().length <= 3000 && newData.child('authorId').val() == auth.token.memberId && newData.child('publishedAt').isNumber()"
+      }
+    }
+  }
+}

@@ -1,94 +1,13 @@
-// تنعيم التمرير للروابط
-document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
-            e.preventDefault();
-            document.querySelector(this.getAttribute('href')).scrollIntoView({
-                behavior: 'smooth'
-            });
-        });
-    });
-});
+const $=s=>document.querySelector(s);const members=await fetch('./data/members.json').then(r=>r.json());
+let firebaseReady=false,currentMember=null,authApi=null,dbApi=null,app=null,chatUnsubscribe=null,newsUnsubscribe=null,currentChannel='general';
+try{const [appSdk,authSdk,dbSdk]=await Promise.all([import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js'),import('https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js')]);app=appSdk.initializeApp({apiKey:'AIzaSyDWZjghrE4srrJCLINdsjdKlpOzPwFbNM',authDomain:'greatness-a0e85.firebaseapp.com',databaseURL:'https://greatness-a0e85-default-rtdb.europe-west1.firebasedatabase.app',projectId:'greatness-a0e85',storageBucket:'greatness-a0e85.firebasestorage.app',messagingSenderId:'986049402276',appId:'1:986049402276:web:72e09be078b84efe4cdd31',measurementId:'G-NH2B72KYCC'});authApi={...authSdk,auth:authSdk.getAuth(app)};dbApi={...dbSdk,db:dbSdk.getDatabase(app)};firebaseReady=true}catch(err){console.warn('Firebase unavailable; public experience remains active.',err?.code||'SDK/network unavailable')}
 
-// تحميل الأعضاء
-async function loadMembers() {
-    try {
-        const response = await fetch('data/members.json');
-        const members = await response.json();
-        let html = '';
-        
-        members.forEach(member => {
-            html += `
-                <div class="member-card">
-                    <img src="${member.image}" alt="${member.name}" class="member-img">
-                    <div class="member-info">
-                        <h3>${member.name}</h3>
-                        <p>${member.role}</p>
-                        <a href="${member.instagram}" class="social-link" target="_blank" rel="noopener noreferrer">
-                            <i class="fab fa-instagram"></i> ${member.instagram.split('/').pop()}
-                        </a>
-                    </div>
-                </div>
-            `;
-        });
-        
-        document.getElementById('members-container').innerHTML = html;
-    } catch (error) {
-        console.error('Error loading members:', error);
-    }
-}
-
-// تحميل الذكريات
-async function loadMemories() {
-    try {
-        const response = await fetch('data/memories.json');
-        const memories = await response.json();
-        let html = '';
-        
-        memories.forEach(memory => {
-            html += `
-                <div class="memory-card">
-                    <img src="${memory.image}" alt="${memory.date}" class="memory-img">
-                    <div class="memory-overlay">
-                        <p>${memory.date}</p>
-                    </div>
-                </div>
-            `;
-        });
-        
-        document.querySelector('.memories-grid').innerHTML = html;
-    } catch (error) {
-        console.error('Error loading memories:', error);
-    }
-}
-
-// تحميل أقوى الأعضاء
-async function loadPowerMembers() {
-    try {
-        const response = await fetch('data/power.json');
-        const powerMembers = await response.json();
-        let html = '';
-        
-        powerMembers.forEach(member => {
-            html += `
-                <div class="power-member">
-                    <span class="member-name">${member.name}</span>
-                    <div class="power-bar-bg">
-                        <div class="power-bar" data-percent="${member.percent}"></div>
-                    </div>
-                    <span class="power-percent">${member.percent}%</span>
-                </div>
-            `;
-        });
-        
-        document.querySelector('.power-members').innerHTML = html;
-        
-        // تشغيل تأثير أشرطة القوة
-        document.querySelectorAll('.power-bar').forEach(bar => {
-            const percent = bar.getAttribute('data-percent');
-            bar.style.width = percent + '%';
-        });
-    } catch (error) {
-        console.error('Error loading power members:', error);
-    }
-}
+const grid=$('#members-container'), select=$('#member-select');
+for(const [i,m] of members.entries()){const card=document.createElement('article');card.className=`member-card frame-${m.frame}`;card.style.setProperty('--frame',m.frameColor);card.style.setProperty('--card',m.cardColor);card.style.setProperty('--name',m.nameColor);card.innerHTML=`<div class="card-image"><img src="${m.image}" alt="${m.name}" loading="lazy"><span class="card-index">0${i+1}</span><span class="card-badges">${m.badges.join(' ')}</span><span class="card-glint"></span></div><div class="card-info"><div class="card-role">${m.role}</div><h3>${m.alias}</h3><p>${m.motto}</p><div class="card-meta"><span>${m.country} · ${m.age==='—'?'—':m.age+' سنة'}</span><a href="${m.instagram}" target="_blank" rel="noopener noreferrer" aria-label="Instagram ${m.name}">↗ IG</a></div></div>`;grid.append(card);const o=document.createElement('option');o.value=m.id;o.textContent=m.alias;select.append(o);card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();card.style.setProperty('--rx',`${((e.clientY-r.top)/r.height-.5)*-4}deg`);card.style.setProperty('--ry',`${((e.clientX-r.left)/r.width-.5)*5}deg`)});card.addEventListener('pointerleave',()=>{card.style.setProperty('--rx','0deg');card.style.setProperty('--ry','0deg')});card.querySelector('img').addEventListener('error',e=>{e.currentTarget.src='https://files.catbox.moe/mctydg.png'})}
+const modal=$('#login-modal');document.querySelectorAll('[data-login]').forEach(b=>b.addEventListener('click',()=>{modal.classList.add('open');modal.setAttribute('aria-hidden','false')}));$('.close-modal').addEventListener('click',close);modal.addEventListener('click',e=>{if(e.target===modal)close()});function close(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true')}document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});$('#login-form').addEventListener('submit',async e=>{e.preventDefault();const id=select.value,password=$('#password').value,error=$('#login-error');error.textContent='';if(!firebaseReady){error.textContent='تعذر الوصول إلى خدمة المصادقة. تحقق من الاتصال ثم أعد المحاولة.';return}const member=members.find(m=>m.id===id);if(!member)return;const btn=e.submitter;btn.disabled=true;btn.firstChild.textContent='جارٍ التحقق…';try{await authApi.setPersistence(authApi.auth,authApi.browserLocalPersistence);await authApi.signInWithEmailAndPassword(authApi.auth,`${id}@members.greatness.local`,password);close();$('#password').value=''}catch(err){error.textContent=err.code==='auth/invalid-credential'||err.code==='auth/wrong-password'?'بيانات الدخول غير صحيحة.':'تعذر تسجيل الدخول. تحقق من إعداد حساب العضو أو حاول لاحقاً.'}finally{btn.disabled=false;btn.firstChild.textContent='تسجيل الدخول '}});
+function watchChannel(){if(chatUnsubscribe)chatUnsubscribe();if(!currentMember||!firebaseReady)return;const ref=dbApi.ref(dbApi.db,`channels/${currentChannel}/messages`),query=dbApi.query(ref,dbApi.orderByChild('createdAt'),dbApi.limitToLast(50));chatUnsubscribe=dbApi.onValue(query,snap=>{const list=[];snap.forEach(child=>list.push({key:child.key,...child.val()}));$('#chat-messages').replaceChildren(...list.map(msg=>{const row=document.createElement('div');row.className='chat-message';const who=members.find(m=>m.id===msg.senderId);const name=document.createElement('b');name.textContent=who?.alias||'عضو';const text=document.createElement('span');text.textContent=msg.text||'';const time=document.createElement('time');time.textContent=msg.createdAt?new Date(msg.createdAt).toLocaleTimeString('ar',{hour:'2-digit',minute:'2-digit'}):'';row.append(name,text,time);return row}));$('#chat-messages').scrollTop=$('#chat-messages').scrollHeight},()=>{$('#chat-status').textContent='تعذر تحميل المحادثة؛ تحقق من قواعد أمان Firebase.'})}
+function renderSignedIn(user){if(!user){currentMember=null;$('#news-form').hidden=true;$('#chat-live').hidden=true;$('#chat-login').hidden=false;$('#chat-status').textContent=firebaseReady?'الشات متاح للأعضاء بعد تسجيل الدخول.':'خدمات المصادقة غير متاحة حالياً.';if(chatUnsubscribe){chatUnsubscribe();chatUnsubscribe=null}return}currentMember=members.find(m=>m.id===user.email?.split('@')[0]);if(!currentMember){$('#chat-status').textContent='هذا الحساب غير مرتبط بعضو معتمد.';return}$('#chat-login').hidden=true;$('#chat-live').hidden=false;$('#chat-status').textContent=`متصل باسم ${currentMember.alias}`;user.getIdTokenResult().then(token=>{$('#news-form').hidden=!['superAdmin','owner'].includes(token.claims.role)}).catch(()=>{});watchChannel()}
+if(firebaseReady){authApi.onAuthStateChanged(authApi.auth,renderSignedIn);const newsRef=dbApi.ref(dbApi.db,'news'),newsQuery=dbApi.query(newsRef,dbApi.orderByChild('publishedAt'),dbApi.limitToLast(20));newsUnsubscribe=dbApi.onValue(newsQuery,snap=>{const entries=[];snap.forEach(child=>entries.push({id:child.key,...child.val()}));entries.reverse();const list=$('#news-list');if(!entries.length){list.innerHTML='<article class="empty-news"><span class="news-icon">✧</span><div><span class="eyebrow">NO TRANSMISSIONS YET</span><h3>الهدوء يسبق الحكاية القادمة.</h3><p>ستظهر الأخبار عند نشرها من الإدارة.</p></div></article>';return}list.replaceChildren(...entries.map(item=>{const article=document.createElement('article');article.className='news-item';const badge=document.createElement('span');badge.className='eyebrow';badge.textContent=item.pinned?'PINNED TRANSMISSION':'GREATNESS NEWS';const title=document.createElement('h3');title.textContent=item.title||'';const body=document.createElement('p');body.textContent=item.body||'';const meta=document.createElement('small');meta.textContent=`${members.find(m=>m.id===item.authorId)?.alias||'العظمة'} · ${item.publishedAt?new Date(item.publishedAt).toLocaleDateString('ar'):''}`;article.append(badge,title,body,meta);return article}))},()=>{$('#news-list').textContent='تعذر جلب الأخبار حالياً.'})}$('#news-form').addEventListener('submit',async e=>{e.preventDefault();if(!currentMember||!firebaseReady)return;const form=e.currentTarget,button=form.querySelector('button');button.disabled=true;try{const token=await authApi.getIdTokenResult(authApi.auth.currentUser);if(!['superAdmin','owner'].includes(token.claims.role))throw new Error('forbidden');await dbApi.push(dbApi.ref(dbApi.db,'news'),{title:$('#news-title').value.trim(),body:$('#news-body').value.trim(),authorId:currentMember.id,publishedAt:dbApi.serverTimestamp(),pinned:false});form.reset()}catch{$('#chat-status').textContent='تعذر النشر؛ تحقق من الصلاحيات وقواعد Firebase.'}finally{button.disabled=false}});$('#chat-form').addEventListener('submit',async e=>{e.preventDefault();const field=$('#chat-input'),text=field.value.trim();if(!text||!currentMember||!firebaseReady)return;const button=e.submitter;button.disabled=true;try{const target=dbApi.ref(dbApi.db,'channels/general/messages');await dbApi.push(target,{senderId:currentMember.id,text,createdAt:dbApi.serverTimestamp()});field.value=''}catch(err){$('#chat-status').textContent='لم تُرسل الرسالة. تحقق من صلاحيات قاعدة البيانات.'}finally{button.disabled=false}});$('#channel-select').addEventListener('change',e=>{currentChannel=e.target.value;watchChannel()});$('#logout').addEventListener('click',()=>firebaseReady&&authApi.signOut(authApi.auth));$('#menu').addEventListener('click',()=>$('#nav').classList.toggle('nav-open'));$('#nav').querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>$('#nav').classList.remove('nav-open')));
+const canvas=$('#snow'),ctx=canvas.getContext('2d',{alpha:true});let w,h,flakes=[],pointer={x:-1000,y:-1000};function resize(){w=canvas.width=innerWidth*devicePixelRatio;h=canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';flakes=Array.from({length:Math.min(170,Math.round(innerWidth/7))},()=>({x:Math.random()*w,y:Math.random()*h,r:(.5+Math.random()*2)*devicePixelRatio,v:.35+Math.random()*1.2,drift:(Math.random()-.5)*.5}))}resize();addEventListener('resize',resize);addEventListener('pointermove',e=>{pointer.x=e.clientX*devicePixelRatio;pointer.y=e.clientY*devicePixelRatio},{passive:true});let last=0;function draw(t){requestAnimationFrame(draw);if(t-last<32)return;last=t;ctx.clearRect(0,0,w,h);for(const f of flakes){f.y+=f.v*devicePixelRatio;f.x+=f.drift*devicePixelRatio;if(f.y>h+5){f.y=-5;f.x=Math.random()*w}let dx=f.x-pointer.x,dy=f.y-pointer.y,d=Math.hypot(dx,dy);if(d<110*devicePixelRatio){f.x+=dx/(d||1)*1.4*devicePixelRatio;f.y+=dy/(d||1)*.7*devicePixelRatio}ctx.beginPath();ctx.fillStyle=`rgba(211,237,255,${.28+Math.random()*.45})`;ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill()}}requestAnimationFrame(draw);
+$('#lang').addEventListener('click',()=>{const english=document.documentElement.lang==='ar';if(english){document.documentElement.lang='ar';document.documentElement.dir='rtl';$('#lang').textContent='EN';$('#toast').textContent='تمت العودة إلى العربية'}else{document.documentElement.lang='en';document.documentElement.dir='ltr';$('#lang').textContent='ع';$('#toast').textContent='English interface is being prepared — Arabic content remains'}$('#toast').classList.add('show');setTimeout(()=>$('#toast').classList.remove('show'),2400)});
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
